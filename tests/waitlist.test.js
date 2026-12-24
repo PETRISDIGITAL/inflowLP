@@ -126,6 +126,78 @@ test('só envia a confirmação quando o banco libera', async () => {
   assert.deepEqual(sent, ['ana@example.com']);
 });
 
+test('o idioma chega ao envio; ausente ou desconhecido vira inglês, sem recusar', async () => {
+  const sent = [];
+  const sendConfirmation = async (email, lang) => sent.push(lang);
+  const langs = ['en', 'pt', 'es', undefined, 'fr', 'PT', '', null, 42, ['pt'], '__proto__', '<b>pt</b>'];
+  for (const lang of langs) {
+    const response = await send(async () => 'joined', { email: 'ana@example.com', lang }, { sendConfirmation });
+    assert.equal(response.status, 201, String(lang));
+  }
+  assert.deepEqual(sent, ['en', 'pt', 'es', ...Array(langs.length - 3).fill('en')]);
+});
+
+/** Roda page.js com uma página mínima e devolve os elementos e o que foi enviado. */
+async function openPage(language, status) {
+  const elements = {};
+  const createElement = () => ({
+    textContent: '',
+    classList: { add() {}, remove() {} },
+    listeners: {},
+    setAttribute() {},
+    removeAttribute() {},
+    focus() {},
+    addEventListener(type, listener) {
+      this.listeners[type] = listener;
+    },
+    querySelector: (selector) => find(`done ${selector}`),
+  });
+  const find = (selector) => (elements[selector] ??= createElement());
+  const input = Object.assign(createElement(), { value: 'ana@example.com', validity: { valid: true } });
+  const form = Object.assign(find('form'), {
+    action: '/api/waitlist',
+    elements: { email: input },
+    querySelector: () => find('button.btn'),
+  });
+  const document = { documentElement: {}, body: createElement(), querySelector: find, getElementById: find };
+  const page = { document, find, input, sent: [] };
+  runInNewContext(readFileSync(new URL('../public/page.js', import.meta.url), 'utf8'), {
+    document,
+    navigator: { language, onLine: true },
+    AbortSignal,
+    fetch: async (url, { body }) => {
+      page.sent.push(JSON.parse(body));
+      page.labelWhileSending = find('button.btn').textContent;
+      return { json: async () => ({ status }) };
+    },
+  });
+  page.submit = () => form.listeners.submit({ preventDefault() {} });
+  return page;
+}
+
+test('a página mostra resultado, erro e botão no idioma da pessoa', async () => {
+  const expected = {
+    'en-US': ['en', 'Join the waitlist', 'Joining…', 'You’re already on the list.', /^Too many tries/, / on Instagram$/],
+    'pt-BR': ['pt', 'Entrar na lista de espera', 'Entrando…', 'Você já está na lista.', /^Muitas tentativas/, / no Instagram$/],
+    'es-MX': ['es', 'Unirme a la lista de espera', 'Uniéndote…', 'Ya estabas en la lista.', /^Demasiados intentos/, / en Instagram$/],
+  };
+  expected['fr-FR'] = expected['en-US'];
+  for (const [language, [lang, label, sending, title, limited, social]] of Object.entries(expected)) {
+    const refused = await openPage(language, 'limited');
+    assert.equal(refused.document.documentElement.lang, lang);
+    assert.match(refused.find('.social a').textContent, social);
+    await refused.submit();
+    assert.deepEqual(refused.sent, [{ email: 'ana@example.com', lang }]);
+    assert.equal(refused.labelWhileSending, sending);
+    assert.equal(refused.find('button.btn').textContent, label, 'o botão volta no mesmo idioma');
+    assert.match(refused.find('error').textContent, limited);
+
+    const known = await openPage(language, 'already_joined');
+    await known.submit();
+    assert.equal(known.find('done h2').textContent, title);
+  }
+});
+
 test('se a confirmação falhar, a inscrição vale e a página fica sabendo', async (context) => {
   const log = context.mock.method(console, 'error', () => {});
   const refused = Object.assign(new Error('550 <ana@example.com> recusado'), { code: 'EENVELOPE', responseCode: 550 });
