@@ -1,47 +1,107 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>InFlow: a study app for real days</title>
-<meta name="description" content="Track your study time by subject, set a daily goal and keep going, even on messy days. InFlow is in the making.">
-<meta name="theme-color" content="#160806">
-<link rel="icon" href="/assets/icon.png">
-<link rel="stylesheet" href="/style.css">
-<script src="/page.js" defer></script>
-<script src="/analytics.js" defer></script>
-<script src="/_vercel/insights/script.js" defer></script>
-</head>
-<body>
-<div class="scene" aria-hidden="true">
-  <svg viewBox="56 160 400 260" focusable="false">
-    <defs>
-      <radialGradient id="face" gradientUnits="userSpaceOnUse" cx="256" cy="330" r="190"><stop offset="0" stop-color="#FFF6E4"/><stop offset=".55" stop-color="#FFD08E"/><stop offset="1" stop-color="#FF7A33"/></radialGradient>
-      <clipPath id="desk"><path d="M-200 -200H712V356H-200Z"/></clipPath>
-    </defs>
-    <g clip-path="url(#desk)"><g class="peek"><circle cx="256" cy="330" r="150" fill="url(#face)"/><g class="eyes"><path class="smile" d="M180 296q24 -40 48 0M284 296q24 -40 48 0" fill="none" stroke="#160806" stroke-width="16" stroke-linecap="round"/><g class="lids"><ellipse cx="204" cy="290" rx="24" ry="36" fill="#160806"/><ellipse cx="308" cy="290" rx="24" ry="36" fill="#160806"/></g></g></g></g>
-    <path d="M88 372a30 30 0 0 1 60 0v18a30 30 0 0 1 -60 0ZM364 372a30 30 0 0 1 60 0v18a30 30 0 0 1 -60 0Z" fill="#FFB45E"/>
-  </svg>
-</div>
-<main class="join">
-  <div>
-    <h1>Bad days count too.</h1>
-    <p class="lead">InFlow is a study app for real days. Track your study time by subject and set a daily goal you can keep.</p>
-    <p class="stage">In the making. Coming to Android first.</p>
-    <p class="social"><a href="https://www.instagram.com/getinflow.app/" rel="noreferrer">@getinflow.app on Instagram</a></p>
-  </div>
-  <form method="post" action="/api/waitlist">
-    <label for="email">Your email</label>
-    <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" required placeholder="name@example.com" aria-describedby="error">
-    <p class="error" id="error" role="alert"></p>
-    <button class="btn" type="submit" aria-describedby="consent">Join the waitlist</button>
-    <p class="consent" id="consent">By joining, you agree to get a confirmation now and one email when InFlow launches. You can leave the list anytime. <a href="/privacy">Privacy Policy</a>.</p>
-    <noscript><p class="error">Turn on JavaScript to join.</p></noscript>
-  </form>
-  <section class="done" id="done" role="status" tabindex="-1" hidden>
-    <h2></h2>
-    <p></p>
-  </section>
-</main>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>InFlow: a study app for real days</title>
+    <meta
+      name="description"
+      content="Track your study time by subject, set a daily goal and keep going, even on messy days. InFlow is in the making."
+    />
+    <meta name="theme-color" content="#160806" />
+    <link rel="icon" href="/assets/icon.png" />
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/page.js" defer></script>
+    <script src="/analytics.js" defer></script>
+    <script src="/_vercel/insights/script.js" defer></script>
+  </head>
+  <body>
+    <div class="scene" aria-hidden="true">
+      <svg viewBox="56 160 400 260" focusable="false">
+        <defs>
+          <radialGradient
+            id="face"
+            gradientUnits="userSpaceOnUse"
+            cx="256"
+            cy="330"
+            r="190"
+          >
+            <stop offset="0" stop-color="#FFF6E4" />
+            <stop offset=".55" stop-color="#FFD08E" />
+            <stop offset="1" stop-color="#FF7A33" />
+          </radialGradient>
+          <clipPath id="desk"><path d="M-200 -200H712V356H-200Z" /></clipPath>
+        </defs>
+        <g clip-path="url(#desk)">
+          <g class="peek">
+            <circle cx="256" cy="330" r="150" fill="url(#face)" />
+            <g class="eyes">
+              <path
+                class="smile"
+                d="M180 296q24 -40 48 0M284 296q24 -40 48 0"
+                fill="none"
+                stroke="#160806"
+                stroke-width="16"
+                stroke-linecap="round"
+              />
+              <g class="lids">
+                <ellipse cx="204" cy="290" rx="24" ry="36" fill="#160806" />
+                <ellipse cx="308" cy="290" rx="24" ry="36" fill="#160806" />
+              </g>
+            </g>
+          </g>
+        </g>
+        <path
+          d="M88 372a30 30 0 0 1 60 0v18a30 30 0 0 1 -60 0ZM364 372a30 30 0 0 1 60 0v18a30 30 0 0 1 -60 0Z"
+          fill="#FFB45E"
+        />
+      </svg>
+    </div>
+    <main class="join">
+      <div>
+        <h1>Bad days count too.</h1>
+        <p class="lead">
+          InFlow is a study app for real days. Track your study time by subject
+          and set a daily goal you can keep.
+        </p>
+        <p class="stage">In the making. Coming to Android first.</p>
+        <p class="social">
+          <a href="https://www.instagram.com/getinflow.app/" rel="noreferrer"
+            >@getinflow.app on Instagram</a
+          >
+        </p>
+      </div>
+      <form method="post" action="/api/waitlist">
+        <label for="email">Your email</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          inputmode="email"
+          autocomplete="email"
+          autocapitalize="none"
+          spellcheck="false"
+          maxlength="254"
+          required
+          placeholder="name@example.com"
+          aria-describedby="error"
+        />
+        <p class="error" id="error" role="alert"></p>
+        <button class="btn" type="submit" aria-describedby="consent">
+          Join the waitlist
+        </button>
+
+        <p class="consent" id="consent">
+          By joining, you agree to get a confirmation now and one email when
+          InFlow launches. You can leave the list anytime.
+          <a href="/privacy">Privacy Policy</a>.
+        </p>
+        <noscript><p class="error">Turn on JavaScript to join.</p></noscript>
+      </form>
+      <section class="done" id="done" role="status" tabindex="-1" hidden>
+        <h2></h2>
+        <p></p>
+      </section>
+    </main>
+  </body>
 </html>
