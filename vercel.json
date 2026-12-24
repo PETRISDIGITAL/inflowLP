@@ -5,6 +5,7 @@
   "outputDirectory": "public",
   "cleanUrls": true,
   "regions": ["iad1"],
+  "functions": { "api/waitlist.js": { "includeFiles": "lib/assets/**" } },
   "crons": [{ "path": "/api/cleanup", "schedule": "0 5 * * *" }],
   "headers": [
     {

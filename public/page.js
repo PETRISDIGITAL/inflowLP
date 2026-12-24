@@ -1,5 +1,7 @@
 const textos = {
   en: {
+    title: "InFlow: a study app for real days",
+    placeholder: "name@example.com",
     h1: "Bad days count too.",
     lead: "InFlow is a study app for real days. Track your study time by subject and set a daily goal you can keep.",
     stage: "In the making. Coming to Android first.",
@@ -37,6 +39,8 @@ const textos = {
     },
   },
   pt: {
+    title: "InFlow: um app de estudos para dias reais",
+    placeholder: "nome@exemplo.com",
     h1: "Dias ruins também contam.",
     lead: "InFlow é um app de estudos para dias reais. Acompanhe seu tempo por matéria e defina uma meta diária que você consiga manter.",
     stage: "Em desenvolvimento. Chegando primeiro ao Android.",
@@ -52,28 +56,30 @@ const textos = {
       joined: {
         title: "Você está na lista.",
         text: (email) =>
-          `Enviamos uma confirmação para ${email}. Se não encontrar, veja a caixa de spam.`,
+          `Mandamos uma confirmação para ${email}. Se ela não aparecer, dê uma olhada no spam.`,
       },
       joined_without_email: {
         title: "Você está na lista.",
         text: (email) =>
-          `${email} foi salvo, mas o e-mail de confirmação não foi enviado. Você ainda vai receber um e-mail quando o InFlow lançar.`,
+          `Guardamos ${email}, mas o e-mail de confirmação não saiu. Tudo bem: você continua na lista e vai receber um e-mail quando o InFlow lançar.`,
       },
       already_joined: {
         title: "Você já está na lista.",
         text: () =>
-          "Não precisa fazer mais nada. Você vai receber um e-mail quando o InFlow lançar.",
+          "Não precisa fazer mais nada. Quando o InFlow lançar, você recebe um e-mail.",
       },
     },
     errors: {
       empty: "Digite seu e-mail para entrar.",
-      invalid_email: "Confira o e-mail. Ele deve ser parecido com name@example.com.",
-      offline: "Sem conexão com a internet. Conecte-se e tente de novo.",
-      limited: "Muitas tentativas. Espere uma hora e tente de novo.",
-      unavailable: "Não foi possível concluir a inscrição. Tente de novo em um minuto.",
+      invalid_email: "Confira o e-mail. Ele deve ser parecido com nome@exemplo.com.",
+      offline: "Você está sem internet. Conecte-se e tente de novo.",
+      limited: "Foram muitas tentativas. Espere uma hora e tente de novo.",
+      unavailable: "Sua inscrição não foi concluída. Tente de novo em um minuto.",
     },
   },
   es: {
+    title: "InFlow: una app de estudio para días reales",
+    placeholder: "nombre@ejemplo.com",
     h1: "Los días malos también cuentan.",
     lead: "InFlow es una app de estudio para días reales. Registra tu tiempo por materia y fija una meta diaria que puedas sostener.",
     stage: "En desarrollo. Primero en Android.",
@@ -82,32 +88,32 @@ const textos = {
     consent:
       'Al unirte, aceptas recibir una confirmación ahora y un correo cuando InFlow se lance. Puedes salir cuando quieras. <a href="/privacy">Política de privacidad</a>.',
     social: "@getinflow.app en Instagram",
-    sending: "Uniéndote…",
+    sending: "Enviando…",
     pause: "Pausar la animación",
     resume: "Reanudar la animación",
     feedback: {
       joined: {
         title: "Ya estás en la lista.",
         text: (email) =>
-          `Enviamos una confirmación a ${email}. Si no la ves, revisa la carpeta de spam.`,
+          `Te enviamos una confirmación a ${email}. Si no la ves, revisa la carpeta de spam.`,
       },
       joined_without_email: {
         title: "Ya estás en la lista.",
         text: (email) =>
-          `Guardamos ${email}, pero no se envió el correo de confirmación. Igual recibirás un correo cuando InFlow se lance.`,
+          `Guardamos ${email}, pero el correo de confirmación no salió. No pasa nada: sigues en la lista y te escribiremos cuando InFlow se lance.`,
       },
       already_joined: {
-        title: "Ya estabas en la lista.",
+        title: "Ya estás en la lista.",
         text: () =>
-          "No tienes que hacer nada más. Recibirás un correo cuando InFlow se lance.",
+          "No tienes que hacer nada más. Te escribiremos cuando InFlow se lance.",
       },
     },
     errors: {
       empty: "Escribe tu correo para unirte.",
-      invalid_email: "Revisa el correo. Debe parecerse a name@example.com.",
-      offline: "Sin conexión a internet. Conéctate e inténtalo de nuevo.",
-      limited: "Demasiados intentos. Espera una hora e inténtalo de nuevo.",
-      unavailable: "No se pudo completar la inscripción. Inténtalo de nuevo en un minuto.",
+      invalid_email: "Revisa el correo. Debe parecerse a nombre@ejemplo.com.",
+      offline: "No tienes conexión a internet. Conéctate e inténtalo de nuevo.",
+      limited: "Fueron demasiados intentos. Espera una hora e inténtalo de nuevo.",
+      unavailable: "Tu inscripción no se completó. Inténtalo de nuevo en un minuto.",
     },
   },
 };
@@ -118,11 +124,13 @@ const lang = Object.hasOwn(textos, browserLang) ? browserLang : "en";
 const t = textos[lang];
 
 document.documentElement.lang = lang;
+document.title = t.title;
 document.querySelector("h1").textContent = t.h1;
 document.querySelector(".lead").textContent = t.lead;
 document.querySelector(".stage").textContent = t.stage;
 document.querySelector(".social a").textContent = t.social;
 document.querySelector('label[for="email"]').textContent = t.label;
+document.querySelector("#email").placeholder = t.placeholder;
 document.querySelector("button.btn").textContent = t.btn;
 document.querySelector("#consent").innerHTML = t.consent;
 

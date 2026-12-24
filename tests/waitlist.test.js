@@ -137,6 +137,18 @@ test('o idioma chega ao envio; ausente ou desconhecido vira inglês, sem recusar
   assert.deepEqual(sent, ['en', 'pt', 'es', ...Array(langs.length - 3).fill('en')]);
 });
 
+test('inscrição em português gera o e-mail em português', async () => {
+  let message;
+  const sendConfirmation = createGmailMailer(MAIL_SETTINGS, () => ({
+    sendMail: async (mail) => (message = mail),
+    close() {},
+  }));
+  await send(async () => 'joined', { email: 'ana@example.com', lang: 'pt' }, { sendConfirmation });
+  assert.equal(message.subject, 'Seu lugar na lista do InFlow está guardado');
+  assert.ok(message.html.includes('<html lang="pt">'));
+  assert.ok(message.attachments[0].path.endsWith('email-pt.jpg'));
+});
+
 /** Roda page.js com uma página mínima e devolve os elementos e o que foi enviado. */
 async function openPage(language, status) {
   const elements = {};
@@ -178,8 +190,8 @@ async function openPage(language, status) {
 test('a página mostra resultado, erro e botão no idioma da pessoa', async () => {
   const expected = {
     'en-US': ['en', 'Join the waitlist', 'Joining…', 'You’re already on the list.', /^Too many tries/, / on Instagram$/],
-    'pt-BR': ['pt', 'Entrar na lista de espera', 'Entrando…', 'Você já está na lista.', /^Muitas tentativas/, / no Instagram$/],
-    'es-MX': ['es', 'Unirme a la lista de espera', 'Uniéndote…', 'Ya estabas en la lista.', /^Demasiados intentos/, / en Instagram$/],
+    'pt-BR': ['pt', 'Entrar na lista de espera', 'Entrando…', 'Você já está na lista.', /^Foram muitas tentativas/, / no Instagram$/],
+    'es-MX': ['es', 'Unirme a la lista de espera', 'Enviando…', 'Ya estás en la lista.', /^Fueron demasiados intentos/, / en Instagram$/],
   };
   expected['fr-FR'] = expected['en-US'];
   for (const [language, [lang, label, sending, title, limited, social]] of Object.entries(expected)) {
