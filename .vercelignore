@@ -1,0 +1,9 @@
+# Só o que o site usa vai para a Vercel.
+.env*
+.vercel
+node_modules
+supabase
+tests
+README.md
+scripts/serve.js
+scripts/check-database.js
