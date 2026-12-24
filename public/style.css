@@ -48,8 +48,8 @@ input:-webkit-autofill{-webkit-text-fill-color:var(--text);box-shadow:inset 0 0 
 .consent{margin-top:12px;font-size:14px;color:var(--muted);text-wrap:pretty}
 .after p+p{margin-top:16px}
 .after{max-width:34em}
-footer{width:100%;max-width:1120px;margin:0 auto;padding:0 24px 16px;display:flex;flex-wrap:wrap;gap:0 24px;font-size:14px}
-footer a,.back{display:inline-flex;align-items:center;min-height:48px;color:var(--muted)}
+.social{font-size:14px}
+.social a,.back{display:inline-flex;align-items:center;min-height:48px;color:var(--muted)}
 
 /* Resultado do envio, no lugar do formulário. */
 section.done{margin-top:32px}
@@ -71,7 +71,7 @@ body.joined .lids{display:none}
 
 @media (min-width:600px){
   :root{--u:.8px;--art:270px}
-  main,footer{padding-left:48px;padding-right:48px}
+  main{padding-left:48px;padding-right:48px}
 }
 @media (min-width:960px){
   :root{--u:1px;--art:clamp(250px,44vh,460px)}
