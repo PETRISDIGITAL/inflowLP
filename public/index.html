@@ -17,6 +17,7 @@
   </head>
   <body>
     <div class="scene" aria-hidden="true">
+      <div class="flow"></div>
       <svg viewBox="56 160 400 260" focusable="false">
         <defs>
           <radialGradient
@@ -57,6 +58,12 @@
         />
       </svg>
     </div>
+    <button class="motion" type="button" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path class="to-pause" d="M7 5h3v14H7zM14 5h3v14h-3z" />
+        <path class="to-resume" d="M8 5l11 7-11 7z" />
+      </svg>
+    </button>
     <main class="join">
       <div>
         <h1>Bad days count too.</h1>

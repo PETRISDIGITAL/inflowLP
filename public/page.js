@@ -9,6 +9,8 @@ const textos = {
       'By joining, you agree to get a confirmation now and one email when InFlow launches. You can leave the list anytime. <a href="/privacy">Privacy Policy</a>.',
     social: "@getinflow.app on Instagram",
     sending: "Joining…",
+    pause: "Pause animation",
+    resume: "Resume animation",
     feedback: {
       joined: {
         title: "You’re on the list.",
@@ -44,6 +46,8 @@ const textos = {
       'Ao entrar, você concorda em receber uma confirmação agora e um e-mail quando o InFlow lançar. Você pode sair quando quiser. <a href="/privacy">Política de Privacidade</a>.',
     social: "@getinflow.app no Instagram",
     sending: "Entrando…",
+    pause: "Pausar animação",
+    resume: "Retomar animação",
     feedback: {
       joined: {
         title: "Você está na lista.",
@@ -79,6 +83,8 @@ const textos = {
       'Al unirte, aceptas recibir una confirmación ahora y un correo cuando InFlow se lance. Puedes salir cuando quieras. <a href="/privacy">Política de privacidad</a>.',
     social: "@getinflow.app en Instagram",
     sending: "Uniéndote…",
+    pause: "Pausar la animación",
+    resume: "Reanudar la animación",
     feedback: {
       joined: {
         title: "Ya estás en la lista.",
@@ -119,6 +125,14 @@ document.querySelector(".social a").textContent = t.social;
 document.querySelector('label[for="email"]').textContent = t.label;
 document.querySelector("button.btn").textContent = t.btn;
 document.querySelector("#consent").innerHTML = t.consent;
+
+const motion = document.querySelector(".motion");
+motion.setAttribute("aria-label", t.pause);
+motion.hidden = false;
+motion.addEventListener("click", () => {
+  const isPaused = document.body.classList.toggle("paused");
+  motion.setAttribute("aria-label", isPaused ? t.resume : t.pause);
+});
 
 // Maior que a soma das esperas do servidor: 8 s do banco e 8 s do e-mail.
 const TIMEOUT = 20000;

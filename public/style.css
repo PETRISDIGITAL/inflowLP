@@ -20,7 +20,19 @@ a:hover{color:var(--primary)}
 [hidden]{display:none!important}
 
 /* Scene: the character peeks over the desk, and the page is the desk. */
-.scene{position:relative;flex:none;height:var(--art);background:#6A1F3A url(/assets/waves.webp) center bottom/max(100%,calc(2400*var(--u))) auto no-repeat}
+.scene{position:relative;flex:none;height:var(--art);background:#6A1F3A}
+/* As faixas crescem 1,8 vez a partir da cabeça. Em waves.svg as cores se repetem a cada 1,8 vez, então o recomeço não aparece.
+   A curva imita um ritmo constante; sem ela, a velocidade daria um salto a cada volta. */
+.flow{position:absolute;inset:0;overflow:hidden}
+.flow::before{content:"";position:absolute;left:-50%;width:200%;height:200%;bottom:calc(-26*var(--u));background:url(/assets/waves.svg) center bottom/calc(7400*var(--u)) auto no-repeat;transform-origin:50% calc(100% - 52*var(--u));animation:flow 20s cubic-bezier(.333,.245,.667,.559) infinite}
+@keyframes flow{from{transform:scale(.55556)}}
+.motion{position:absolute;top:8px;right:8px;width:48px;height:48px;padding:14px;border:0;border-radius:50%;background:rgba(22,8,6,.72);color:var(--text);cursor:pointer}
+.motion:focus-visible{border-radius:50%}
+.motion svg{display:block;width:20px;height:20px;fill:currentColor}
+.to-resume,.paused .to-pause{display:none}
+.paused .to-resume{display:inline}
+.paused .flow::before{animation-play-state:paused}
+.paused .lids{animation:none}
 .scene svg{position:absolute;left:50%;bottom:calc(-64*var(--u));width:calc(400*var(--u));height:calc(260*var(--u));margin-left:calc(-200*var(--u));overflow:visible}
 .eyes{transition:transform .32s var(--ease)}
 .lids{transform-box:fill-box;transform-origin:center;animation:blink 6s 2.5s infinite}
@@ -82,5 +94,5 @@ body.joined .lids{display:none}
 /* Short screens: less drawing, more form. */
 @media (max-width:599px) and (max-height:700px){:root{--u:.42px;--art:130px}h1{font-size:36px}.lead{font-size:16px;margin-top:12px}form,.after{margin-top:20px}}
 @media (max-height:480px){:root{--u:.45px;--art:130px}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*,::before{animation:none!important;transition:none!important}.motion{display:none}}
 @media (forced-colors:active){.btn,input{border:1px solid}}
