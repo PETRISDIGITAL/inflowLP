@@ -43,3 +43,11 @@ test('a imagem de cada idioma vai dentro da mensagem, e o título continua legí
     assert.ok(html.includes(`alt="${text.split('\n')[0]}"`));
   }
 });
+
+test('o negrito aparece no HTML e não deixa marcas no texto puro', () => {
+  for (const lang of LANGUAGES) {
+    const { html, text } = createConfirmationEmail(SITE, lang);
+    assert.ok(html.includes('<strong>'));
+    assert.doesNotMatch(text, /[<>]/);
+  }
+});
