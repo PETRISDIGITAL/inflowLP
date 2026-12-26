@@ -1,3 +1,4 @@
+// Em pt, \u2060 depois do hífen impede que "e-mail" quebre em duas linhas.
 const textos = {
   en: {
     title: "InFlow: a study app for real days",
@@ -44,10 +45,10 @@ const textos = {
     h1: "Dias ruins também contam.",
     lead: "InFlow é um app de estudos para dias reais. Acompanhe seu tempo por matéria e defina uma meta diária que você consiga manter.",
     stage: "Em desenvolvimento. Chegando primeiro ao Android.",
-    label: "Seu e-mail",
+    label: "Seu e-\u2060mail",
     btn: "Entrar na lista de espera",
     consent:
-      'Ao entrar, você concorda em receber uma confirmação agora e um e-mail quando o InFlow lançar. Você pode sair quando quiser. <a href="/privacy">Política de Privacidade</a>.',
+      'Ao entrar, você concorda em receber uma confirmação agora e um e-\u2060mail quando o InFlow lançar. Você pode sair quando quiser. <a href="/privacy">Política de Privacidade</a>.',
     social: "@getinflow.app no Instagram",
     sending: "Entrando…",
     pause: "Pausar animação",
@@ -61,17 +62,17 @@ const textos = {
       joined_without_email: {
         title: "Você está na lista.",
         text: (email) =>
-          `Guardamos ${email}, mas o e-mail de confirmação não saiu. Tudo bem: você continua na lista e vai receber um e-mail quando o InFlow lançar.`,
+          `Guardamos ${email}, mas o e-\u2060mail de confirmação não saiu. Tudo bem: você continua na lista e vai receber um e-\u2060mail quando o InFlow lançar.`,
       },
       already_joined: {
         title: "Você já está na lista.",
         text: () =>
-          "Não precisa fazer mais nada. Quando o InFlow lançar, você recebe um e-mail.",
+          "Não precisa fazer mais nada. Quando o InFlow lançar, você recebe um e-\u2060mail.",
       },
     },
     errors: {
-      empty: "Digite seu e-mail para entrar.",
-      invalid_email: "Confira o e-mail. Ele deve ser parecido com nome@exemplo.com.",
+      empty: "Digite seu e-\u2060mail para entrar.",
+      invalid_email: "Confira o e-\u2060mail. Ele deve ser parecido com nome@exemplo.com.",
       offline: "Você está sem internet. Conecte-se e tente de novo.",
       limited: "Foram muitas tentativas. Espere uma hora e tente de novo.",
       unavailable: "Sua inscrição não foi concluída. Tente de novo em um minuto.",
