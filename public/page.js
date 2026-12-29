@@ -40,12 +40,12 @@ const textos = {
     },
   },
   pt: {
-    title: "InFlow: um app de estudos para dias reais",
+    title: "InFlow: Monitoração dos estudos",
     placeholder: "nome@exemplo.com",
     h1: "Dias ruins também contam.",
     lead: "InFlow é um app de estudos para dias reais. Acompanhe seu tempo por matéria e defina uma meta diária que você consiga manter.",
     stage: "Em desenvolvimento. Chegando primeiro ao Android.",
-    label: "Seu e-\u2060mail",
+    label: "Seu e-\u2060mail:",
     btn: "Entrar na lista de espera",
     consent:
       'Ao entrar, você concorda em receber uma confirmação agora e um e-\u2060mail quando o InFlow lançar. Você pode sair quando quiser. <a href="/privacy">Política de Privacidade</a>.',
@@ -65,9 +65,9 @@ const textos = {
           `Guardamos ${email}, mas o e-\u2060mail de confirmação não saiu. Tudo bem: você continua na lista e vai receber um e-\u2060mail quando o InFlow lançar.`,
       },
       already_joined: {
-        title: "Você já está na lista.",
-        text: () =>
-          "Não precisa fazer mais nada. Quando o InFlow lançar, você recebe um e-\u2060mail.",
+        title: "Este e-\u2060mail já está cadastrado.",
+        text: (email) =>
+          `O endereço ${email} já consta na lista de espera do InFlow, portanto não é necessário realizar um novo cadastro. Você receberá um aviso nesse endereço quando o InFlow for lançado.`,
       },
     },
     errors: {

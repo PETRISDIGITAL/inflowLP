@@ -190,7 +190,7 @@ async function openPage(language, status) {
 test('a página mostra resultado, erro e botão no idioma da pessoa', async () => {
   const expected = {
     'en-US': ['en', 'Join the waitlist', 'Joining…', 'You’re already on the list.', /^Too many tries/, / on Instagram$/],
-    'pt-BR': ['pt', 'Entrar na lista de espera', 'Entrando…', 'Você já está na lista.', /^Foram muitas tentativas/, / no Instagram$/],
+    'pt-BR': ['pt', 'Entrar na lista de espera', 'Entrando…', 'Este e-\u2060mail já está cadastrado.', /^Foram muitas tentativas/, / no Instagram$/],
     'es-MX': ['es', 'Unirme a la lista de espera', 'Enviando…', 'Ya estás en la lista.', /^Fueron demasiados intentos/, / en Instagram$/],
   };
   expected['fr-FR'] = expected['en-US'];
