@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { afterEach, test } from 'node:test';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 
 import { createCleanupHandler } from '../lib/cleanup.js';
@@ -283,6 +283,16 @@ test('as estatísticas não recebem o que vem depois de "?" ou "#" na URL', () =
   assert.equal(name, 'beforeSend');
   const { type, url } = beforeSend({ type: 'pageview', url: 'https://site.test/?email=ana@example.com#ana' });
   assert.deepEqual([type, url], ['pageview', 'https://site.test/']);
+});
+
+test('a prévia do link repete o título e a descrição, e a imagem existe', () => {
+  const html = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
+  const meta = (name) => html.match(new RegExp(`<meta\\s+(?:name|property)="${name}"\\s+content="([^"]*)"`))?.[1];
+  assert.ok(meta('description'));
+  assert.equal(meta('og:title'), html.match(/<title>(.*)<\/title>/)[1]);
+  assert.equal(meta('og:description'), meta('description'));
+  const { pathname } = new URL(meta('og:image'));
+  assert.ok(existsSync(new URL(`../public${pathname}`, import.meta.url)), `falta public${pathname}`);
 });
 
 test('a limpeza só roda com o segredo da tarefa agendada', async () => {

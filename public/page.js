@@ -40,7 +40,7 @@ const textos = {
     },
   },
   pt: {
-    title: "InFlow: Monitoração dos estudos",
+    title: "InFlow: acompanhe seus estudos",
     placeholder: "nome@exemplo.com",
     h1: "Dias ruins também contam.",
     lead: "InFlow é um app de estudos para dias reais. Acompanhe seu tempo por matéria e defina uma meta diária que você consiga manter.",
