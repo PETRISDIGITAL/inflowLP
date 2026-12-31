@@ -1,5 +1,5 @@
 // Em pt, \u2060 depois do hífen impede que "e-mail" quebre em duas linhas.
-const textos = {
+export const texts = {
   en: {
     title: "InFlow: a study app for real days",
     placeholder: "name@example.com",
@@ -9,7 +9,8 @@ const textos = {
     label: "Your email",
     btn: "Join the waitlist",
     consent:
-      'By joining, you agree to get a confirmation now and one email when InFlow launches. You can leave the list anytime. <a href="/privacy">Privacy Policy</a>.',
+      "By joining, you agree to get a confirmation now and one email when InFlow launches. You can leave the list anytime.",
+    policy: "Privacy Policy",
     social: "@getinflow.app on Instagram",
     sending: "Joining…",
     pause: "Pause animation",
@@ -48,7 +49,8 @@ const textos = {
     label: "Seu e-\u2060mail:",
     btn: "Entrar na lista de espera",
     consent:
-      'Ao entrar, você concorda em receber uma confirmação agora e um e-\u2060mail quando o InFlow lançar. Você pode sair quando quiser. <a href="/privacy">Política de Privacidade</a>.',
+      "Ao entrar, você concorda em receber uma confirmação agora e um e-\u2060mail quando o InFlow lançar. Você pode sair quando quiser.",
+    policy: "Política de Privacidade",
     social: "@getinflow.app no Instagram",
     sending: "Entrando…",
     pause: "Pausar animação",
@@ -72,10 +74,12 @@ const textos = {
     },
     errors: {
       empty: "Digite seu e-\u2060mail para entrar.",
-      invalid_email: "Confira o e-\u2060mail. Ele deve ser parecido com nome@exemplo.com.",
+      invalid_email:
+        "Confira o e-\u2060mail. Ele deve ser parecido com nome@exemplo.com.",
       offline: "Você está sem internet. Conecte-se e tente de novo.",
       limited: "Foram muitas tentativas. Espere uma hora e tente de novo.",
-      unavailable: "Sua inscrição não foi concluída. Tente de novo em um minuto.",
+      unavailable:
+        "Sua inscrição não foi concluída. Tente de novo em um minuto.",
     },
   },
   es: {
@@ -87,7 +91,8 @@ const textos = {
     label: "Tu correo",
     btn: "Unirme a la lista de espera",
     consent:
-      'Al unirte, aceptas recibir una confirmación ahora y un correo cuando InFlow se lance. Puedes salir cuando quieras. <a href="/privacy">Política de privacidad</a>.',
+      "Al unirte, aceptas recibir una confirmación ahora y un correo cuando InFlow se lance. Puedes salir cuando quieras.",
+    policy: "Política de privacidad",
     social: "@getinflow.app en Instagram",
     sending: "Enviando…",
     pause: "Pausar la animación",
@@ -113,112 +118,10 @@ const textos = {
       empty: "Escribe tu correo para unirte.",
       invalid_email: "Revisa el correo. Debe parecerse a nombre@ejemplo.com.",
       offline: "No tienes conexión a internet. Conéctate e inténtalo de nuevo.",
-      limited: "Fueron demasiados intentos. Espera una hora e inténtalo de nuevo.",
-      unavailable: "Tu inscripción no se completó. Inténtalo de nuevo en un minuto.",
+      limited:
+        "Fueron demasiados intentos. Espera una hora e inténtalo de nuevo.",
+      unavailable:
+        "Tu inscripción no se completó. Inténtalo de nuevo en un minuto.",
     },
   },
 };
-
-// Idioma sem tradução fica todo em inglês, inclusive o lang da página e o do e-mail.
-const browserLang = (navigator.language || "en").split("-")[0].toLowerCase();
-const lang = Object.hasOwn(textos, browserLang) ? browserLang : "en";
-const t = textos[lang];
-
-document.documentElement.lang = lang;
-document.title = t.title;
-document.querySelector("h1").textContent = t.h1;
-document.querySelector(".lead").textContent = t.lead;
-document.querySelector(".stage").textContent = t.stage;
-document.querySelector(".social a").textContent = t.social;
-document.querySelector('label[for="email"]').textContent = t.label;
-document.querySelector("#email").placeholder = t.placeholder;
-document.querySelector("button.btn").textContent = t.btn;
-document.querySelector("#consent").innerHTML = t.consent;
-
-const motion = document.querySelector(".motion");
-motion.setAttribute("aria-label", t.pause);
-motion.hidden = false;
-motion.addEventListener("click", () => {
-  const isPaused = document.body.classList.toggle("paused");
-  motion.setAttribute("aria-label", isPaused ? t.resume : t.pause);
-});
-
-// Maior que a soma das esperas do servidor: 8 s do banco e 8 s do e-mail.
-const TIMEOUT = 20000;
-const HAS_DOMAIN = /@[^@]+\.[^@.]+$/;
-
-const form = document.querySelector("form");
-const input = form.elements.email;
-const button = form.querySelector("button");
-const error = document.getElementById("error");
-const done = document.getElementById("done");
-let isSending = false;
-
-function showError(code) {
-  const isEmailProblem = ["empty", "invalid_email"].includes(code);
-  error.textContent = t.errors[code] ?? "";
-  if (isEmailProblem) {
-    input.setAttribute("aria-invalid", "true");
-    input.focus();
-  } else {
-    input.removeAttribute("aria-invalid");
-  }
-}
-
-function setSending(value) {
-  isSending = value;
-  input.readOnly = value;
-  button.setAttribute("aria-disabled", String(value));
-  button.textContent = value ? t.sending : t.btn;
-}
-
-/** Troca o formulário pelo resultado e leva o foco até ele. */
-function showDone({ title, text }, email) {
-  done.querySelector("h2").textContent = title;
-  done.querySelector("p").textContent = text(email);
-  form.hidden = true;
-  done.hidden = false;
-  document.body.classList.add("joined");
-  done.focus();
-}
-
-function findProblem() {
-  if (!input.value.trim()) return "empty";
-  if (!input.validity.valid || !HAS_DOMAIN.test(input.value.trim()))
-    return "invalid_email";
-  return navigator.onLine ? null : "offline";
-}
-
-/** O servidor confere tudo de novo: esta página pode ser contornada. */
-async function join(email) {
-  try {
-    const response = await fetch(form.action, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, lang }),
-      signal: AbortSignal.timeout(TIMEOUT),
-    });
-    return (await response.json()).status;
-  } catch {
-    return navigator.onLine ? "unavailable" : "offline";
-  }
-}
-
-form.noValidate = true;
-form.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  if (isSending) return;
-  const problem = findProblem();
-  showError(problem);
-  if (problem) return;
-
-  setSending(true);
-  const email = input.value.trim();
-  const status = await join(email);
-  setSending(false);
-  if (t.feedback[status]) showDone(t.feedback[status], email);
-  else showError(t.errors[status] ? status : "unavailable");
-});
-input.addEventListener("input", () => showError(null));
-input.addEventListener("focus", () => document.body.classList.add("typing"));
-input.addEventListener("blur", () => document.body.classList.remove("typing"));

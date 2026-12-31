@@ -1,4 +1,4 @@
-// Servidor local com os cabeçalhos do vercel.json. A lista fica só em memória e some ao fechar.
+// Servidor local do dist/, com os cabeçalhos do vercel.json. A lista fica só em memória e some ao fechar.
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname } from 'node:path';
@@ -56,7 +56,7 @@ async function sendFile(pathname, response) {
   const path = pathname === '/' ? '/index.html' : pathname;
   const file = extname(path) ? path : `${path}.html`;
   try {
-    const body = await readFile(new URL(`../public${file}`, import.meta.url));
+    const body = await readFile(new URL(`../dist${file}`, import.meta.url));
     response.writeHead(200, { ...headers, 'Content-Type': TYPES[extname(file)] ?? 'text/plain' });
     response.end(body);
   } catch {
@@ -65,7 +65,7 @@ async function sendFile(pathname, response) {
 }
 
 createServer((request, response) => {
-  // new URL já resolve "..": o caminho nunca sai de public/.
+  // new URL já resolve "..": o caminho nunca sai de dist/.
   const { pathname } = new URL(request.url, 'http://localhost');
   if (request.method === 'POST' && pathname === '/api/waitlist') sendApi(request, response);
   else sendFile(pathname, response);

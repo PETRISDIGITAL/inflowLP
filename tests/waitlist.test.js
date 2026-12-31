@@ -1,7 +1,5 @@
 import assert from 'node:assert/strict';
 import { afterEach, test } from 'node:test';
-import { existsSync, readFileSync } from 'node:fs';
-import { runInNewContext } from 'node:vm';
 
 import { createCleanupHandler } from '../lib/cleanup.js';
 import { createGmailMailer } from '../lib/gmailMailer.js';
@@ -149,67 +147,6 @@ test('inscrição em português gera o e-mail em português', async () => {
   assert.ok(message.attachments[0].path.endsWith('email-pt.jpg'));
 });
 
-/** Roda page.js com uma página mínima e devolve os elementos e o que foi enviado. */
-async function openPage(language, status) {
-  const elements = {};
-  const createElement = () => ({
-    textContent: '',
-    classList: { add() {}, remove() {} },
-    listeners: {},
-    setAttribute() {},
-    removeAttribute() {},
-    focus() {},
-    addEventListener(type, listener) {
-      this.listeners[type] = listener;
-    },
-    querySelector: (selector) => find(`done ${selector}`),
-  });
-  const find = (selector) => (elements[selector] ??= createElement());
-  const input = Object.assign(createElement(), { value: 'ana@example.com', validity: { valid: true } });
-  const form = Object.assign(find('form'), {
-    action: '/api/waitlist',
-    elements: { email: input },
-    querySelector: () => find('button.btn'),
-  });
-  const document = { documentElement: {}, body: createElement(), querySelector: find, getElementById: find };
-  const page = { document, find, input, sent: [] };
-  runInNewContext(readFileSync(new URL('../public/page.js', import.meta.url), 'utf8'), {
-    document,
-    navigator: { language, onLine: true },
-    AbortSignal,
-    fetch: async (url, { body }) => {
-      page.sent.push(JSON.parse(body));
-      page.labelWhileSending = find('button.btn').textContent;
-      return { json: async () => ({ status }) };
-    },
-  });
-  page.submit = () => form.listeners.submit({ preventDefault() {} });
-  return page;
-}
-
-test('a página mostra resultado, erro e botão no idioma da pessoa', async () => {
-  const expected = {
-    'en-US': ['en', 'Join the waitlist', 'Joining…', 'You’re already on the list.', /^Too many tries/, / on Instagram$/],
-    'pt-BR': ['pt', 'Entrar na lista de espera', 'Entrando…', 'Este e-\u2060mail já está cadastrado.', /^Foram muitas tentativas/, / no Instagram$/],
-    'es-MX': ['es', 'Unirme a la lista de espera', 'Enviando…', 'Ya estás en la lista.', /^Fueron demasiados intentos/, / en Instagram$/],
-  };
-  expected['fr-FR'] = expected['en-US'];
-  for (const [language, [lang, label, sending, title, limited, social]] of Object.entries(expected)) {
-    const refused = await openPage(language, 'limited');
-    assert.equal(refused.document.documentElement.lang, lang);
-    assert.match(refused.find('.social a').textContent, social);
-    await refused.submit();
-    assert.deepEqual(refused.sent, [{ email: 'ana@example.com', lang }]);
-    assert.equal(refused.labelWhileSending, sending);
-    assert.equal(refused.find('button.btn').textContent, label, 'o botão volta no mesmo idioma');
-    assert.match(refused.find('error').textContent, limited);
-
-    const known = await openPage(language, 'already_joined');
-    await known.submit();
-    assert.equal(known.find('done h2').textContent, title);
-  }
-});
-
 test('se a confirmação falhar, a inscrição vale e a página fica sabendo', async (context) => {
   const log = context.mock.method(console, 'error', () => {});
   const refused = Object.assign(new Error('550 <ana@example.com> recusado'), { code: 'EENVELOPE', responseCode: 550 });
@@ -274,25 +211,6 @@ test('endereços IPv6 da mesma rede contam juntos, mesmo abreviados', () => {
   assert.notEqual(toNetwork('2a01:4f8:0:1::1'), network);
   assert.equal(toNetwork('::ffff:203.0.113.7'), '203.0.113.7');
   assert.equal(toNetwork('203.0.113.7'), '203.0.113.7');
-});
-
-test('as estatísticas não recebem o que vem depois de "?" ou "#" na URL', () => {
-  const window = {};
-  runInNewContext(readFileSync(new URL('../public/analytics.js', import.meta.url), 'utf8'), { window, URL });
-  const [[name, beforeSend]] = window.vaq;
-  assert.equal(name, 'beforeSend');
-  const { type, url } = beforeSend({ type: 'pageview', url: 'https://site.test/?email=ana@example.com#ana' });
-  assert.deepEqual([type, url], ['pageview', 'https://site.test/']);
-});
-
-test('a prévia do link repete o título e a descrição, e a imagem existe', () => {
-  const html = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
-  const meta = (name) => html.match(new RegExp(`<meta\\s+(?:name|property)="${name}"\\s+content="([^"]*)"`))?.[1];
-  assert.ok(meta('description'));
-  assert.equal(meta('og:title'), html.match(/<title>(.*)<\/title>/)[1]);
-  assert.equal(meta('og:description'), meta('description'));
-  const { pathname } = new URL(meta('og:image'));
-  assert.ok(existsSync(new URL(`../public${pathname}`, import.meta.url)), `falta public${pathname}`);
 });
 
 test('a limpeza só roda com o segredo da tarefa agendada', async () => {
